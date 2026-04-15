@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaler — Masterclass Complete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Clash Grotesk';src:url('font/ClashGrotesk-Regular.woff2') format('woff2'),url('font/ClashGrotesk-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('font/ClashGrotesk-Medium.woff2') format('woff2'),url('font/ClashGrotesk-Medium.woff') format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('font/ClashGrotesk-Semibold.woff2') format('woff2'),url('font/ClashGrotesk-Semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('font/ClashGrotesk-Bold.woff2') format('woff2'),url('font/ClashGrotesk-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* zero-radius baseline — circles/pills override below with 50%/99px */
+.completion-banner,.completion-card,.cc-cert,.ai-card,.tool-card,.tc-gif-label,.btn-amber,.btn-ghost-light,.instructor-row,.courses-list,.mc-card,.mc-track,.prog-panel,.prog-tag,.prog-mini-stats,.curr-mod,.curr-mod-ai,.ai-integrated,.btn-ink,.btn-outline,.proto-tag,.layout-toggle,.lt-btn,.nav-mark{border-radius:0!important}
+:root{
+  --cream:#F5F6F7;--ink:#1C2024;--ink-muted:#5B6470;--ink-faint:#9AA2AC;
+  --amber:#1A56F0;--amber-light:#EEF2FB;--amber-dark:#0F3FC7;
+  --border:rgba(28,32,36,0.07);--border-mid:rgba(28,32,36,0.11);--border-strong:rgba(28,32,36,0.16);
+  --white:#FFFFFF;--green-bg:#EDFAF0;--green-text:#1E7A3C;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:52px;background:rgba(250,248,244,0.95);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-mark{width:26px;height:26px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.nav-mark svg{width:14px;height:14px}
+.nav-brand{font-size:15px;font-weight:500;letter-spacing:-0.01em}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-track{font-size:13px;color:var(--ink-muted)}
+
+/* layout toggle */
+.layout-toggle{display:flex;align-items:center;background:rgba(26,24,22,0.07);border-radius:7px;padding:3px}
+.lt-btn{border:none;background:transparent;cursor:pointer;padding:5px 8px;border-radius:5px;color:var(--ink-muted);display:flex;align-items:center;transition:all 0.15s}
+.lt-btn.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.lt-btn svg{width:14px;height:14px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+
+/* PAGE SHELL */
+.page{max-width:1120px;margin:0 auto;padding:76px 1.75rem 6rem}
+
+/* COMPLETION CARD */
+.completion-wrap{margin-bottom:2.5rem;animation:fadeUp 0.35s ease both}
+.completion-banner{display:inline-flex;align-items:center;gap:8px;background:#1E7A3C;color:#fff;padding:10px 18px;font-size:13px;font-weight:500;letter-spacing:-0.005em}
+.completion-banner svg{width:15px;height:15px;flex-shrink:0}
+.completion-card{background:var(--white);border:1px solid var(--border-mid);padding:1.5rem 1.75rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.cc-thumb{width:72px;height:72px;background:linear-gradient(135deg,#3a3f47 0%,#1f2329 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Clash Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em;flex-shrink:0}
+.cc-text{flex:1;min-width:240px}
+.cc-name{font-family:'Clash Grotesk',sans-serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.25;margin-bottom:4px;letter-spacing:-0.01em}
+.cc-instructor{font-size:13px;color:var(--ink-muted);margin-bottom:10px;line-height:1.5}
+.cc-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-muted)}
+.cc-meta svg{width:14px;height:14px;color:var(--amber);flex-shrink:0}
+.cc-sep{color:var(--ink-faint)}
+.cc-cert{border:1px solid var(--border-mid);padding:12px 16px;flex-shrink:0;min-width:200px}
+.cc-cert-label{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px}
+.cc-cert-val{font-size:13px;color:var(--ink);line-height:1.45}
+.cc-cert-val strong{font-weight:600}
+
+/* TWO-COL LAYOUT */
+.two-col{display:grid;grid-template-columns:1fr 380px;gap:1.75rem;align-items:start}
+.two-col.single{grid-template-columns:1fr}
+.two-col.single .right-col{display:none}
+
+/* LEFT */
+.left-col{min-width:0}
+
+/* RIGHT — sticky */
+.right-col{position:sticky;top:68px}
+
+/* SECTION */
+.section{margin-bottom:2.25rem;animation:fadeUp 0.4s ease both}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.sec-title{font-family:'Clash Grotesk',sans-serif;font-size:21px;font-weight:400;margin-bottom:6px}
+.sec-sub{font-size:13px;color:var(--ink-muted);line-height:1.6;margin-bottom:1.25rem}
+hr.div{border:none;border-top:0.5px solid var(--border);margin:2rem 0}
+
+/* ── TOOLS GRID ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tools-grid.cols-2{grid-template-columns:1fr}
+.tool-card{background:var(--white);border:1px solid var(--border-mid);overflow:hidden;text-decoration:none;color:inherit;display:block;transition:border-color 0.15s}
+.tool-card:hover{border-color:var(--ink-faint)}
+.tc-gif{width:100%;height:110px;background:#E8ECF1;border-bottom:1px solid var(--border-mid);position:relative;overflow:hidden;flex-shrink:0}
+.tc-gif-shimmer{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.6) 50%,transparent 100%);background-size:400px 100%;animation:shimmer 1.8s infinite linear}
+.tc-gif-label{position:absolute;bottom:7px;left:9px;font-size:9px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-faint);background:var(--white);border:0.5px solid var(--border);padding:2px 7px;border-radius:3px}
+.tc-gif-dot{position:absolute;top:9px;right:9px;width:6px;height:6px;border-radius:50%;background:#E8453C;opacity:0.7}
+.tools-grid.cols-2 .tc-gif{height:64px;width:100px;border-bottom:none;border-right:0.5px solid var(--border);flex-shrink:0}
+.tc-inner{display:flex;flex-direction:column}
+.tools-grid.cols-2 .tc-inner{flex-direction:row;align-items:stretch}
+.tc-content{padding:10px 12px;flex:1;min-width:0}
+.tc-name{font-size:13px;font-weight:500;margin-bottom:3px;color:var(--ink)}
+.tc-desc{font-size:12px;color:var(--ink-faint);line-height:1.5}
+.tools-grid:not(.cols-2) .tc-desc{margin-bottom:8px}
+.tools-grid.cols-2 .tc-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-cta{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--amber-dark);font-weight:500;margin-top:6px}
+.tools-grid.cols-2 .tc-cta{display:none}
+.tc-arrow{transition:transform 0.15s}
+.tool-card:hover .tc-arrow{transform:translateX(3px)}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+
+/* AI READINESS */
+.ai-card{background:var(--white);border:1px solid var(--border-mid);padding:1.5rem 1.75rem;margin-bottom:2.25rem}
+.ai-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem;margin-bottom:1.25rem}
+.ai-card-left .eyebrow{color:var(--ink-faint)}
+.ai-card-title{font-family:'Clash Grotesk',sans-serif;font-size:20px;font-weight:400;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.ai-card-sub{font-size:13px;color:var(--ink-muted);line-height:1.6}
+.ai-score-ring{width:72px;height:72px;position:relative;flex-shrink:0}
+.ai-score-ring svg{width:72px;height:72px;transform:rotate(-90deg)}
+.ai-score-ring circle{fill:none;stroke-width:5}
+.ai-ring-bg{stroke:rgba(26,24,22,0.07)}
+.ai-ring-fill{stroke:var(--amber);stroke-linecap:round}
+.ai-score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ai-score-num span{font-size:18px;font-weight:500;color:var(--ink);line-height:1}
+.ai-score-num small{font-size:9px;color:var(--ink-faint)}
+.ai-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-amber{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:white;font-size:13px;font-weight:500;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:background 0.15s;white-space:nowrap}
+.btn-amber:hover{background:var(--amber-dark)}
+.btn-ghost-light{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--ink-muted);font-size:13px;padding:10px 15px;border-radius:8px;border:0.5px solid var(--border-strong);cursor:pointer;text-decoration:none;transition:all 0.15s;white-space:nowrap}
+.btn-ghost-light:hover{border-color:var(--amber);color:var(--ink)}
+
+/* COURSES LIST */
+.instructor-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:var(--white);border:0.5px solid var(--border-mid);border-radius:10px}
+.inst-av{width:34px;height:34px;border-radius:50%;background:var(--amber-light);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--amber-dark)}
+.inst-name{font-size:13px;font-weight:500}
+.inst-role{font-size:11px;color:var(--ink-muted)}
+.courses-list{display:flex;flex-direction:column;gap:1px;border:0.5px solid var(--border-strong);border-radius:12px;overflow:hidden;background:var(--border-mid)}
+.course-row{background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.2rem;text-decoration:none;color:inherit;transition:background 0.1s;gap:1rem;cursor:pointer}
+.course-row:hover{background:var(--amber-light)}
+.cr-l{display:flex;align-items:center;gap:10px}
+.cr-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.cr-title{font-size:13px;font-weight:500}
+.cr-meta{font-size:11px;color:var(--ink-faint)}
+.cr-r{font-size:11px;color:var(--ink-faint);display:flex;align-items:center;gap:4px;flex-shrink:0}
+
+/* MC GRID */
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.mc-grid.cols-2{grid-template-columns:1fr}
+.mc-card{background:var(--white);border:0.5px solid var(--border-strong);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform 0.15s}
+.mc-grid.cols-2 .mc-card{flex-direction:row}
+.mc-card:hover{transform:translateY(-2px)}
+.mc-thumb{height:82px;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;flex-shrink:0}
+.mc-grid.cols-2 .mc-thumb{width:76px;height:auto}
+.mc-track{position:absolute;bottom:7px;left:9px;font-size:9px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;background:rgba(26,24,22,0.5);color:white;padding:2px 6px;border-radius:3px}
+.mc-grid.cols-2 .mc-track{display:none}
+.mc-body{padding:12px;flex:1;display:flex;flex-direction:column;gap:3px}
+.mc-title{font-size:12px;font-weight:500;line-height:1.35}
+.mc-meta{font-size:11px;color:var(--ink-faint)}
+.mc-cta{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--amber-dark);font-weight:500}
+
+/* ── RIGHT PANEL ── */
+.prog-panel{background:var(--white);border:1px solid var(--border-mid);overflow:hidden}
+.prog-panel-head{background:#0A1628 url('asset-background.png') center/cover no-repeat;padding:1.75rem;position:relative;overflow:hidden}
+.prog-head-glow{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,0.15) 0%,rgba(10,22,40,0.55) 100%);pointer-events:none}
+.prog-head-inner{position:relative;z-index:1}
+.prog-tag{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,0.18);border:0.5px solid rgba(255,255,255,0.35);padding:3px 9px;border-radius:3px;display:inline-block;margin-bottom:12px;backdrop-filter:blur(6px)}
+.prog-name{font-family:'Clash Grotesk',sans-serif;font-size:22px;font-weight:600;color:white;line-height:1.2;margin-bottom:7px;letter-spacing:-0.01em}
+.prog-for{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.55;margin-bottom:1.25rem}
+.prog-for strong{color:rgba(255,255,255,0.75);font-weight:500}
+.prog-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:8px;overflow:hidden}
+.mini-stat{padding:0.75rem 0.85rem;background:rgba(255,255,255,0.04)}
+.mini-stat-val{font-size:17px;font-weight:500;color:white;line-height:1;margin-bottom:3px}
+.mini-stat-label{font-size:10px;color:rgba(255,255,255,0.35);line-height:1.35}
+
+/* CURRICULUM MODULES */
+.prog-panel-body{padding:1.5rem 1.75rem}
+.curr-label{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.curr-modules{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.curr-mod{border:none;background:#F0F2F5;overflow:hidden}
+.curr-modules{gap:4px}
+.curr-mod-head{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;transition:background 0.12s;background:transparent;width:100%;text-align:left}
+.curr-mod-head:hover{background:var(--amber-light)}
+.curr-mod-num{width:22px;height:22px;border-radius:50%;background:var(--amber-light);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--amber-dark)}
+.curr-mod-title{font-size:13px;font-weight:500;flex:1;line-height:1.3}
+.curr-mod-ai{font-size:10px;color:var(--amber-dark);background:var(--amber-light);padding:2px 7px;border-radius:4px;flex-shrink:0;font-weight:500}
+.curr-mod-body{padding:0 13px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.2s}
+.curr-mod.open .curr-mod-body{max-height:200px;padding:0 13px 12px}
+.curr-mod-desc{font-size:12px;color:var(--ink-muted);line-height:1.6}
+.curr-mod-projects{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.curr-project{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--ink-muted);line-height:1.4}
+.curr-project::before{content:'→';color:var(--amber);flex-shrink:0;font-size:11px}
+
+/* ai integration badge */
+.ai-integrated{display:flex;align-items:flex-start;gap:10px;background:var(--amber-light);border:0.5px solid rgba(232,145,42,0.22);border-radius:9px;padding:11px 14px;margin-bottom:1.5rem;font-size:12px;color:var(--amber-dark);line-height:1.6}
+.ai-integrated strong{font-weight:500}
+
+/* panel CTAs */
+.prog-ctas{display:flex;flex-direction:column;gap:9px}
+.btn-ink{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--ink);color:white;font-size:14px;font-weight:500;padding:12px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:opacity 0.15s}
+.btn-ink:hover{opacity:0.85}
+.btn-outline{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:var(--ink);font-size:14px;padding:11px;border-radius:8px;border:0.5px solid var(--border-strong);cursor:pointer;text-decoration:none;transition:all 0.15s}
+.btn-outline:hover{background:var(--amber-light);border-color:var(--amber)}
+.cohort-note{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11px;color:var(--ink-faint);text-align:center;justify-content:center}
+.c-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);flex-shrink:0;animation:pulse 2s infinite}
+
+/* SEGMENT BAR */
+.seg-bar{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:99px;padding:5px 6px;display:flex;gap:3px;z-index:300;box-shadow:0 6px 24px rgba(0,0,0,0.2)}
+.seg-p{font-size:11px;color:rgba(255,255,255,0.4);padding:5px 11px;border-radius:99px;cursor:pointer;border:none;background:transparent;transition:all 0.15s;white-space:nowrap}
+.seg-p.on{background:var(--amber);color:white;font-weight:500}
+.seg-p:not(.on):hover{color:rgba(255,255,255,0.8)}
+.proto-tag{position:fixed;top:60px;right:1rem;font-size:10px;color:var(--ink-faint);letter-spacing:0.06em;text-transform:uppercase;background:var(--white);border:0.5px solid var(--border);border-radius:4px;padding:2px 7px;z-index:150}
+
+@media(max-width:860px){
+  .two-col{grid-template-columns:1fr!important}
+  .two-col .right-col{position:static;order:-1}
+  .two-col.single .right-col{display:block}
+  .layout-toggle{display:none}
+}
+@media(max-width:500px){
+  .completion-card{flex-direction:column;align-items:flex-start}
+  .cert-pill{align-self:flex-start}
+  .prog-mini-stats{grid-template-columns:1fr 1fr}
+  .seg-bar{flex-wrap:wrap;width:calc(100% - 2rem);justify-content:center;border-radius:14px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7L6 10.5L11.5 3.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="nav-brand">Scaler</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-track" id="nav-track">Software Engineering</span>
+    <div class="layout-toggle">
+      <button class="lt-btn on" id="btn-grid" onclick="setLayout('grid')" title="Grid">
+        <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="lt-btn" id="btn-list" onclick="setLayout('list')" title="List">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="proto-tag">Prototype · switch ↓</div>
+
+<div class="page">
+
+  <!-- COMPLETION CARD -->
+  <div class="completion-wrap">
+    <div class="completion-banner">
+      <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="white" stroke-width="1.2"/><path d="M4.5 7L6.5 9L10 5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Masterclass complete — well done, <span id="hero-name">Rahul</span></span>
+    </div>
+    <div class="completion-card">
+      <div class="cc-thumb" id="cc-thumb">GS</div>
+      <div class="cc-text">
+        <div class="cc-name" id="mc-name">Masterclass: Crack FAANG — System Design & DSA</div>
+        <div class="cc-instructor" id="cc-instructor">By Gaurav Sen, Ex-Google &amp; Scaler Instructor</div>
+        <div class="cc-meta">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="2.5" width="11" height="10" rx="1"/><path d="M1.5 5.5h11M4.5 1v3M9.5 1v3" stroke-linecap="round"/></svg>
+          <span>15 Apr</span>
+          <span class="cc-sep">|</span>
+          <span>8 PM</span>
+          <span class="cc-sep">|</span>
+          <span>3 Hours</span>
+        </div>
+      </div>
+      <div class="cc-cert">
+        <div class="cc-cert-label">Certificate</div>
+        <div class="cc-cert-val">Preparing for <strong id="hero-email">rahul@example.com</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO COL -->
+  <div class="two-col" id="two-col">
+
+    <!-- ── LEFT ── -->
+    <div class="left-col">
+
+      <!-- AI READINESS -->
+      <div class="section">
+        <div class="eyebrow">Benchmark yourself</div>
+        <div class="ai-card">
+          <div class="ai-card-top">
+            <div class="ai-card-left">
+              <div class="ai-card-title">How AI-ready is your profile?</div>
+              <div class="ai-card-sub" id="ai-sub">See how you stack up against 50,000+ Scaler learners across DSA, system design, and AI tooling. Takes 3 minutes.</div>
+            </div>
+            <div class="ai-score-ring">
+              <svg viewBox="0 0 72 72"><circle class="ai-ring-bg" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/><circle class="ai-ring-fill" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="160"/></svg>
+              <div class="ai-score-num"><span>?</span><small>/100</small></div>
+            </div>
+          </div>
+          <div class="ai-actions">
+            <a href="#" class="btn-amber">Check my AI readiness <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2.5l3 3-3 3" stroke="white" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#" class="btn-ghost-light">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v6M2.5 5l3 3 3-3M1 9.5h9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download sample report
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="section">
+        <div class="eyebrow">How Scaler learners succeed</div>
+        <div class="sec-title">Practice the same way they did</div>
+        <div class="sec-sub" id="tools-sub">These are the tools Scaler learners use to crack interviews at FAANG and unicorns.</div>
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
+
+      <hr class="div">
+
+      <!-- FREE COURSES -->
+      <div class="section">
+        <div class="eyebrow">Free courses</div>
+        <div class="sec-title">More from the same instructor</div>
+        <div class="instructor-row" id="inst-row"></div>
+        <div class="courses-list" id="courses-list"></div>
+      </div>
+
+      <hr class="div">
+
+      <!-- MORE MASTERCLASSES -->
+      <div class="section">
+        <div class="eyebrow">More masterclasses</div>
+        <div class="sec-title">Other sessions by <span id="mc-inst">Gaurav Sen</span></div>
+        <div class="sec-sub">All free. All by instructors from the same team.</div>
+        <div class="mc-grid" id="mc-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT (sticky) ── -->
+    <div class="right-col">
+      <div class="prog-panel">
+
+        <!-- panel head: identity + stats -->
+        <div class="prog-panel-head">
+          <div class="prog-head-glow"></div>
+          <div class="prog-head-inner">
+            <div class="prog-tag" id="prog-tag">Software Engineering</div>
+            <div class="prog-name" id="prog-name">Software Engineering with AI</div>
+            <div class="prog-for" id="prog-for">Tailored for engineers from <strong id="prog-org">Infosys</strong> — who are ready for the move that actually changes their trajectory.</div>
+            <div class="prog-mini-stats">
+              <div class="mini-stat"><div class="mini-stat-val" id="stat-cohort">68%</div><div class="mini-stat-label">from service companies</div></div>
+              <div class="mini-stat"><div class="mini-stat-val" id="stat-transform">92%</div><div class="mini-stat-label">career transformation</div></div>
+              <div class="mini-stat"><div class="mini-stat-val" id="stat-hike">4.2L+</div><div class="mini-stat-label">avg median hike</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- panel body: curriculum -->
+        <div class="prog-panel-body">
+
+          <div class="ai-integrated">
+            🤖 <span id="ai-integrated-text"><strong>AI runs through every module</strong> — not a separate course. You'll build AI-augmented systems and use copilots in live coding from week one.</span>
+          </div>
+
+          <div class="curr-label">CURRICULUM</div>
+          <div class="curr-modules" id="curr-modules"></div>
+
+          <div class="prog-ctas">
+            <a href="#" class="btn-ink">See full curriculum <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#" class="btn-outline">Request a callback</a>
+            <div class="cohort-note"><div class="c-dot"></div><span id="cohort-note">Next cohort: May 12 · 34 seats left</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="seg-bar">
+  <button class="seg-p on" onclick="setSeg('software_senior',this)">Software · Senior</button>
+  <button class="seg-p" onclick="setSeg('software_junior',this)">Software · Junior</button>
+  <button class="seg-p" onclick="setSeg('dsml',this)">DSML / AIML</button>
+  <button class="seg-p" onclick="setSeg('non_tech',this)">Business & AI</button>
+</div>
+
+<script>
+const SEGS={
+  software_senior:{
+    name:"Rahul",email:"rahul@example.com",
+    mcName:"Masterclass: Crack FAANG — System Design & DSA",
+    navTrack:"Software Engineering",progTag:"Software Engineering",
+    progName:"Software Engineering with AI",progOrg:"Infosys",
+    statCohort:"68%",statTransform:"92%",statHike:"4.2L+",
+    aiIntegrated:"<strong>AI runs through every module</strong> — not a separate course. You'll build AI-augmented systems and use copilots in live coding from week one.",
+    cohortNote:"Next cohort: May 12 · 34 seats left",
+    aiSub:"See how your profile stacks up against 50,000+ Scaler learners across DSA, system design, and AI tooling.",
+    toolsSub:"These are the tools Scaler learners use to crack interviews at FAANG and unicorns.",
+    tools:[
+      {icon:"💻",bg:"#F0F7EE",name:"Coding judge",desc:"Real interview-style problems. Instant feedback on time complexity and code quality.",cta:"Try a problem"},
+      {icon:"🎙",bg:"#EDF4FD",name:"Mock interview",desc:"Simulate a system design or DSA round. Get scored on depth, structure, and clarity.",cta:"Start interview"},
+      {icon:"📄",bg:"#FDF3E7",name:"Resume analyser",desc:"See exactly how ATS and recruiters read your resume — and what to fix.",cta:"Analyse resume"}
+    ],
+    instInitials:"GS",instName:"Gaurav Sen",instRole:"Ex-Google · 500K+ YouTube subscribers",
+    courses:[
+      {t:"System design for interviews",m:"6 modules · 4.8★"},
+      {t:"DSA patterns — complete guide",m:"8 modules · 4.9★"},
+      {t:"How to think in tech interviews",m:"3 modules · 4.7★"}
+    ],
+    curriculum:[
+      {n:1,title:"Foundations & AI dev environment",ai:true,desc:"Set up your AI-first dev workflow. Git, VS Code with Copilot, and first principles of system thinking.",projects:["Build a CLI tool using AI-assisted coding","Set up your personal dev environment from scratch"]},
+      {n:2,title:"DSA with AI problem-solving",ai:true,desc:"Core data structures and algorithms — solved with and without AI assistance so you understand the why.",projects:["Solve 40 curated interview problems","Build a visualiser for sorting algorithms"]},
+      {n:3,title:"System design — the modern way",ai:true,desc:"Design scalable distributed systems. Real architectures from Uber, Zomato, and Razorpay.",projects:["Design a URL shortener end-to-end","Design a ride-sharing backend from scratch"]},
+      {n:4,title:"AI-augmented backend development",ai:true,desc:"Build production-ready APIs with AI copilots. Prompt engineering for backend developers.",projects:["Build a REST API with AI-generated test suites","Integrate LLM into a real product feature"]},
+      {n:5,title:"Capstone — AI-first product",ai:true,desc:"Ship a full-stack AI-integrated product. Reviewed by Scaler instructors and industry mentors.",projects:["End-to-end AI product from design to deployment"]}
+    ],
+    mcTrackKey:"software"
+  },
+  software_junior:{
+    name:"Priya",email:"priya@example.com",
+    mcName:"Masterclass: Getting Your First SDE Job in 2026",
+    navTrack:"Software Engineering",progTag:"Software Engineering",
+    progName:"Scaler Academy",progOrg:"Cognizant",
+    statCohort:"71%",statTransform:"89%",statHike:"3.1L+",
+    aiIntegrated:"<strong>AI tools from day one</strong> — GitHub Copilot, AI-assisted debugging, and prompt engineering for developers. Skills every SDE needs in 2026.",
+    cohortNote:"Next cohort: May 12 · 41 seats left",
+    aiSub:"See where you actually stand — benchmarked against 50,000+ learners — so you know exactly what to focus on.",
+    toolsSub:"This is how Scaler learners go from zero shortlists to multiple offers.",
+    tools:[
+      {icon:"💻",bg:"#F0F7EE",name:"Coding judge",desc:"Pick a difficulty and solve a real problem. See where you stand on speed and correctness.",cta:"Try a problem"},
+      {icon:"🎙",bg:"#EDF4FD",name:"Mock interview",desc:"Practice HR + DSA with AI feedback on confidence, structure, and answers.",cta:"Start interview"},
+      {icon:"📄",bg:"#FDF3E7",name:"Resume analyser",desc:"Find out why your resume isn't getting shortlisted — and exactly how to fix it.",cta:"Analyse resume"}
+    ],
+    instInitials:"RJ",instName:"Rachit Jain",instRole:"Ex-Amazon · Top CodeChef ranker",
+    courses:[
+      {t:"DSA from scratch — complete roadmap",m:"10 modules · 4.9★"},
+      {t:"Cracking HR interviews in tech",m:"4 modules · 4.8★"},
+      {t:"Build your first system from scratch",m:"5 modules · 4.7★"}
+    ],
+    curriculum:[
+      {n:1,title:"Programming foundations",ai:false,desc:"Variables, loops, functions, OOP — built rigorously so nothing feels like magic later.",projects:["Build a bank account simulator","Implement a mini task manager in Python"]},
+      {n:2,title:"Data structures & algorithms",ai:true,desc:"Arrays, trees, graphs, DP — with AI-assisted explanation for every pattern.",projects:["Solve 60 LeetCode-style problems","Build a pathfinding visualiser"]},
+      {n:3,title:"AI tools for developers",ai:true,desc:"Use Copilot, ChatGPT, and AI debugging tools the way working engineers actually do.",projects:["Refactor a messy codebase using AI","Build a feature end-to-end with Copilot"]},
+      {n:4,title:"System design basics",ai:false,desc:"Design simple scalable systems — load balancing, caching, databases.",projects:["Design a simple chat application","Design a file storage service"]},
+      {n:5,title:"Placement sprint",ai:true,desc:"Mock interviews, resume building, and AI-generated practice sessions tailored to your gaps.",projects:["Complete 5 full mock interviews","Ship a polished portfolio project"]}
+    ],
+    mcTrackKey:"software"
+  },
+  dsml:{
+    name:"Arjun",email:"arjun@example.com",
+    mcName:"Masterclass: From Data to Decisions — ML in Practice",
+    navTrack:"Data Science & ML",progTag:"Data Science & ML",
+    progName:"Scaler DSML Program",progOrg:"Wipro",
+    statCohort:"64%",statTransform:"91%",statHike:"5.1L+",
+    aiIntegrated:"<strong>LLMs and GenAI pipelines are core curriculum</strong> — not optional. You'll build production ML systems, deploy models, and work with real data from week one.",
+    cohortNote:"Next cohort: May 19 · 28 seats left",
+    aiSub:"See how your DS/ML profile compares — across Python, statistics, ML fundamentals, and AI tooling. Takes 3 minutes.",
+    toolsSub:"This is how Scaler's DSML learners prep — and how they land data roles at Swiggy, Meesho, and unicorns.",
+    tools:[
+      {icon:"💻",bg:"#F0F7EE",name:"Coding judge",desc:"Solve a data manipulation or ML problem in Python. Scored on correctness and efficiency.",cta:"Try a problem"},
+      {icon:"🎙",bg:"#EDF4FD",name:"Mock interview",desc:"Practice a data science round — ML concepts, case questions, statistics.",cta:"Start interview"},
+      {icon:"📄",bg:"#FDF3E7",name:"Resume analyser",desc:"See if your resume positions you correctly for DS/ML roles — and what's missing.",cta:"Analyse resume"}
+    ],
+    instInitials:"AS",instName:"Anshuman Singh",instRole:"Co-founder, Scaler · Ex-Facebook",
+    courses:[
+      {t:"Python for data science — zero to one",m:"7 modules · 4.9★"},
+      {t:"SQL for analysts and data engineers",m:"4 modules · 4.8★"},
+      {t:"ML intuition: the non-maths guide",m:"5 modules · 4.7★"}
+    ],
+    curriculum:[
+      {n:1,title:"Python, SQL & data wrangling",ai:false,desc:"The technical bedrock. Pandas, NumPy, SQL — done with real messy datasets.",projects:["Clean and analyse a 1M-row e-commerce dataset","Build a SQL dashboard for business metrics"]},
+      {n:2,title:"Statistics & ML foundations",ai:false,desc:"Probability, hypothesis testing, regression, classification — without hiding the maths.",projects:["Build a churn prediction model from scratch","A/B test analysis on real marketing data"]},
+      {n:3,title:"Advanced ML & model deployment",ai:true,desc:"XGBoost, neural nets, MLOps — and how AI accelerates the experimentation loop.",projects:["Deploy a recommendation engine on AWS","Build an end-to-end ML pipeline with monitoring"]},
+      {n:4,title:"GenAI & LLM integration",ai:true,desc:"Build products with GPT, LangChain, and RAG pipelines. The skill every data team needs now.",projects:["Build a RAG-based document Q&A system","Fine-tune a model on domain-specific data"]},
+      {n:5,title:"Capstone — AI data product",ai:true,desc:"Ship a real data product used by a real business. Reviewed by industry data leads.",projects:["End-to-end AI-powered data product"]}
+    ],
+    mcTrackKey:"dsml"
+  },
+  non_tech:{
+    name:"Sneha",email:"sneha@example.com",
+    mcName:"Masterclass: Leading with AI — The 2026 Playbook",
+    navTrack:"Business & AI",progTag:"Business & AI",
+    progName:"Online PGP in Business & AI",progOrg:"Deloitte",
+    statCohort:"58%",statTransform:"88%",statHike:"6.8L+",
+    aiIntegrated:"<strong>AI isn't taught as a technology here</strong> — it's taught as a business lever. Every module shows you how to apply AI to real decisions: hiring, strategy, operations, and growth.",
+    cohortNote:"Next cohort: May 26 · 22 seats left",
+    aiSub:"See how your leadership profile maps to the AI-era manager — across business fundamentals, data fluency, and AI literacy.",
+    toolsSub:"This is how Scaler's PGP learners demonstrate leadership readiness before they even start.",
+    tools:[
+      {icon:"📊",bg:"#FDF3E7",name:"Career profile evaluator",desc:"Understand exactly how your profile maps to senior leadership roles in AI-first companies.",cta:"Evaluate profile"},
+      {icon:"🎙",bg:"#EDF4FD",name:"Mock interview",desc:"Simulate a leadership or P&L interview. Get structured feedback on thinking and framing.",cta:"Start interview"},
+      {icon:"📄",bg:"#F5EFF8",name:"Resume analyser",desc:"See how your resume reads to hiring managers at tech and consulting firms.",cta:"Analyse resume"}
+    ],
+    instInitials:"AS",instName:"Anshuman Singh",instRole:"Co-founder, Scaler · Ex-Facebook",
+    courses:[
+      {t:"AI for business leaders — the essentials",m:"4 modules · 4.9★"},
+      {t:"Strategy frameworks for the AI era",m:"5 modules · 4.8★"},
+      {t:"Data storytelling for decision makers",m:"3 modules · 4.7★"}
+    ],
+    curriculum:[
+      {n:1,title:"Business fundamentals & AI context",ai:false,desc:"Finance, strategy, operations, and marketing — the MBA essentials, without the MBA fluff.",projects:["Case study: Redesign Zomato's unit economics","Build a P&L model for a 50-person startup"]},
+      {n:2,title:"Data-driven decision making",ai:true,desc:"Excel → SQL → dashboards. How to read data as a leader, not just a analyst.",projects:["Build a business KPI dashboard","Run an A/B test and present findings to leadership"]},
+      {n:3,title:"AI tools for managers",ai:true,desc:"ChatGPT, Copilot, and AI automation — specifically for business use cases, not coding.",projects:["Automate a weekly reporting workflow with AI","Use AI to synthesise competitive research"]},
+      {n:4,title:"AI strategy & transformation",ai:true,desc:"How to identify, prioritise, and lead AI initiatives in your organisation.",projects:["Build a 90-day AI roadmap for your team","Present an AI transformation case to leadership"]},
+      {n:5,title:"Capstone — AI business project",ai:true,desc:"Solve a real business problem using AI. Mentored by Scaler's industry faculty.",projects:["End-to-end AI business case — pitch to experts"]}
+    ],
+    mcTrackKey:"pgp"
+  }
+};
+
+const MCS=[
+  {key:'software',thumb:'⚙️',bg:'#F0F7EE',track:'Software Engg',title:'Crack FAANG: System Design & DSA',dur:'2 hrs',lvl:'All levels'},
+  {key:'dsml',thumb:'📈',bg:'#FDF3E7',track:'Data Science',title:'From Data to Decisions: ML in Practice',dur:'1.5 hrs',lvl:'Beginner–Mid'},
+  {key:'aiml',thumb:'🤖',bg:'#EDF4FD',track:'AI & ML',title:'Building AI Products from Scratch',dur:'2 hrs',lvl:'Mid–Senior'},
+  {key:'pgp',thumb:'💼',bg:'#F5EFF8',track:'Business & AI',title:'Leading with AI: The 2026 Playbook',dur:'1.5 hrs',lvl:'Working professionals'},
+  {key:'devops',thumb:'🛠',bg:'#F0F7EE',track:'DevOps & Cloud',title:'DevOps in 2026: Pipelines & AI Ops',dur:'2 hrs',lvl:'Mid–Senior'},
+  {key:'pm',thumb:'🗺',bg:'#FDF3E7',track:'Product',title:'Breaking into PM: Engineer to Product',dur:'1.5 hrs',lvl:'Engineers'}
+];
+
+let currentLayout='grid';
+
+function setLayout(l){
+  currentLayout=l;
+  document.getElementById('btn-grid').classList.toggle('on',l==='grid');
+  document.getElementById('btn-list').classList.toggle('on',l==='list');
+  const tc=document.getElementById('two-col');
+  tc.classList.toggle('single',l==='list');
+  document.getElementById('tools-grid').classList.toggle('cols-2',l==='list');
+  document.getElementById('mc-grid').classList.toggle('cols-2',l==='list');
+}
+
+function toggleMod(el){
+  const mod=el.closest('.curr-mod');
+  const wasOpen=mod.classList.contains('open');
+  document.querySelectorAll('.curr-mod').forEach(m=>m.classList.remove('open'));
+  if(!wasOpen)mod.classList.add('open');
+}
+
+function setSeg(key,btn){
+  document.querySelectorAll('.seg-p').forEach(p=>p.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const d=SEGS[key];
+
+  document.getElementById('hero-name').textContent=d.name;
+  document.getElementById('hero-email').textContent=d.email;
+  document.getElementById('mc-name').textContent=d.mcName;
+  document.getElementById('cc-instructor').textContent='By '+d.instName+', '+d.instRole;
+  document.getElementById('cc-thumb').textContent=d.instInitials;
+  document.getElementById('nav-track').textContent=d.navTrack;
+  document.getElementById('prog-tag').textContent=d.progTag;
+  document.getElementById('prog-name').textContent=d.progName;
+  document.getElementById('prog-org').textContent=d.progOrg;
+  document.getElementById('stat-cohort').textContent=d.statCohort;
+  document.getElementById('stat-transform').textContent=d.statTransform;
+  document.getElementById('stat-hike').textContent=d.statHike;
+  document.getElementById('ai-integrated-text').innerHTML=d.aiIntegrated;
+  document.getElementById('cohort-note').textContent=d.cohortNote;
+  document.getElementById('ai-sub').textContent=d.aiSub;
+  document.getElementById('tools-sub').textContent=d.toolsSub;
+  document.getElementById('mc-inst').textContent=d.instName;
+
+  // curriculum modules
+  document.getElementById('curr-modules').innerHTML=d.curriculum.map((m,i)=>`
+    <div class="curr-mod${i===0?' open':''}">
+      <button class="curr-mod-head" onclick="toggleMod(this)">
+        <div class="curr-mod-num">${m.n}</div>
+        <div class="curr-mod-title">${m.title}</div>
+        ${m.ai?'<div class="curr-mod-ai">AI</div>':''}
+      </button>
+      <div class="curr-mod-body">
+        <div class="curr-mod-desc">${m.desc}</div>
+        <div class="curr-mod-projects">${m.projects.map(p=>`<div class="curr-project">${p}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  // tools
+  const tg=document.getElementById('tools-grid');
+  tg.innerHTML=d.tools.map(t=>`
+    <a href="#" class="tool-card"><div class="tc-inner">
+      <div class="tc-gif">
+        <div class="tc-gif-shimmer"></div>
+        <div class="tc-gif-dot"></div>
+        <div class="tc-gif-label">${t.name}</div>
+      </div>
+      <div class="tc-content">
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-desc">${t.desc}</div>
+        <div class="tc-cta">${t.cta}<span class="tc-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5l3 2.5-3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </div></a>`).join('');
+  tg.classList.toggle('cols-2',currentLayout==='list');
+
+  // instructor + courses
+  document.getElementById('inst-row').innerHTML=`
+    <div class="inst-av">${d.instInitials}</div>
+    <div><div class="inst-name">${d.instName}</div><div class="inst-role">${d.instRole}</div></div>`;
+  document.getElementById('courses-list').innerHTML=d.courses.map(c=>`
+    <a href="#" class="course-row">
+      <div class="cr-l"><div class="cr-dot"></div><div><div class="cr-title">${c.t}</div><div class="cr-meta">${c.m} · Free</div></div></div>
+      <div class="cr-r">Start <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5l3 2.5-3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>`).join('');
+
+  // masterclasses
+  const mg=document.getElementById('mc-grid');
+  mg.innerHTML=MCS.filter(m=>m.key!==d.mcTrackKey).slice(0,5).map(m=>`
+    <a href="#" class="mc-card">
+      <div class="mc-thumb" style="background:${m.bg}">${m.thumb}<div class="mc-track">${m.track}</div></div>
+      <div class="mc-body">
+        <div class="mc-title">${m.title}</div>
+        <div class="mc-meta">${m.dur} · ${m.lvl}</div>
+        <div class="mc-cta">Register free <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5l3 2.5-3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>`).join('');
+  mg.classList.toggle('cols-2',currentLayout==='list');
+}
+
+setSeg('software_senior',null);
+</script>
+</body>
+</html>
